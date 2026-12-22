@@ -29,11 +29,6 @@ their daily plans
 </div>
 <br>
 <h3 align="center">❤️ Support Development</h3>
-<p align="center">
-    <a href="https://nowpayments.io/donation?api_key=J8D6KV4-FJ7M181-QKRCGV3-6MMDNZT&source=lk_donation&medium=referral" target="_blank">
-     <img src="https://nowpayments.io/images/embeds/donation-button-black.svg" width="150px" alt="Crypto donation button by NOWPayments">
-    </a>
-</p>
 
 <p align="center">
   <a href="https://ko-fi.com/vishal2376"><img src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" /></a>&nbsp;&nbsp;&nbsp;&nbsp;
