@@ -121,6 +121,15 @@ object IcsParser {
 	/** Backwards-compatible API: just returns the events. Drops truncation flag. */
 	fun parse(reader: Reader): List<IcsEvent> = parseStream(reader).events
 
+	private val textEscape = Regex("""\\[\\,;nN]""")
+
+	private fun decodeText(value: String): String = textEscape.replace(value) { match ->
+		when (val escaped = match.value[1]) {
+			'n', 'N' -> "\n"
+			else -> escaped.toString()
+		}
+	}
+
 	private fun buildEvent(fields: Map<String, String>): IcsEvent? {
 		val summary = fields.entries
 			.firstOrNull { it.key.startsWith("SUMMARY") }?.value ?: return null
@@ -140,8 +149,8 @@ object IcsParser {
 
 		return IcsEvent(
 			uid = uid,
-			summary = summary,
-			description = description,
+			summary = decodeText(summary),
+			description = description?.let(::decodeText),
 			start = start,
 			end = end,
 			allDay = allDay

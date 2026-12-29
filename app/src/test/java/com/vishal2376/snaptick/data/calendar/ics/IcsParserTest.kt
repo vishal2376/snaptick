@@ -57,6 +57,22 @@ class IcsParserTest {
 	}
 
 	@Test
+	fun decodes_calendar_text_once_after_unfolding() {
+		val ics = """
+			BEGIN:VEVENT
+			SUMMARY:Lunch\, tea\; room A
+			DTSTART:20260423T090000
+			DESCRIPTION:One\nTwo\
+			 NThree\\notes
+			END:VEVENT
+		""".trimIndent()
+
+		val event = IcsParser.parse(StringReader(ics)).single()
+		assertEquals("Lunch, tea; room A", event.summary)
+		assertEquals("One\nTwo\nThree\\notes", event.description)
+	}
+
+	@Test
 	fun parses_all_day_event() {
 		val ics = """
 			BEGIN:VEVENT
