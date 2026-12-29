@@ -54,6 +54,7 @@ object IcsParser {
 	fun parseStream(reader: Reader): ParseResult {
 		val events = mutableListOf<IcsEvent>()
 		var inEvent = false
+		var inAlarm = false
 		var buffer = mutableMapOf<String, String>()
 		var pendingLogical = StringBuilder()
 		var truncated = false
@@ -65,6 +66,7 @@ object IcsParser {
 			when {
 				line.equals("BEGIN:VEVENT", ignoreCase = true) -> {
 					inEvent = true
+					inAlarm = false
 					buffer = mutableMapOf()
 				}
 
@@ -73,7 +75,10 @@ object IcsParser {
 					inEvent = false
 				}
 
-				inEvent -> {
+				inEvent && line.equals("BEGIN:VALARM", ignoreCase = true) -> inAlarm = true
+				inEvent && line.equals("END:VALARM", ignoreCase = true) -> inAlarm = false
+
+				inEvent && !inAlarm -> {
 					val colon = line.indexOf(':')
 					if (colon > 0) {
 						val key = line.substring(0, colon).uppercase()

@@ -35,6 +35,28 @@ class IcsParserTest {
 	}
 
 	@Test
+	fun keeps_event_text_separate_from_email_alarm_text() {
+		val ics = """
+			BEGIN:VEVENT
+			SUMMARY:Team meeting
+			DESCRIPTION:Review the agenda
+			DTSTART:20260423T090000
+			BEGIN:VALARM
+			ACTION:EMAIL
+			TRIGGER:-PT15M
+			SUMMARY:Meeting reminder
+			DESCRIPTION:Starts in 15 minutes
+			ATTENDEE:mailto:team@example.com
+			END:VALARM
+			END:VEVENT
+		""".trimIndent()
+
+		val event = IcsParser.parse(StringReader(ics)).single()
+		assertEquals("Team meeting", event.summary)
+		assertEquals("Review the agenda", event.description)
+	}
+
+	@Test
 	fun parses_all_day_event() {
 		val ics = """
 			BEGIN:VEVENT
